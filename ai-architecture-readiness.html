@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<title>AI Architecture Readiness</title>
+<meta name="claude:search" content="Questionnaire d'atelier NexaRH en français qui évalue si l'architecture RH est prête pour l'IA. On répond à 15 questions, on obtient un score de complexité et de maturité, une architecture recommandée sur une matrice et des signaux d'arrêt, puis on compare les réponses de la RH et de la TI. Page blanche, bleu marine et violet. Autres noms : diagnostic, autoévaluation, grille de maturité IA RH.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--navy:#1A2B5C;--violet:#7D13BD;--rose:#E85B8A;
+--bg:light-dark(#fff,#0f1838);--ink:light-dark(#333,#e6e8f1);--h1:light-dark(#1A2B5C,#fff);--h2:light-dark(#7D13BD,#d3a1f3);
+--soft:light-dark(#F5F0FB,#1c2750);--line:light-dark(#cfc6da,#46527f);--mute:light-dark(#5b6170,#b3bad1);--alert:light-dark(#fdeaf1,#4a1f3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:80px 0 110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Lato,Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--navy);color:#fff;padding-block:clamp(24px,4vw,44px)}
+header p{max-width:62ch;margin:12px 0 0}
+header .brand{margin:0 0 14px;font-weight:700}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{color:var(--h2);font-size:clamp(24px,3vw,30px);font-weight:600;line-height:1.15;margin:0 0 8px}
+h3{color:var(--h1);font-size:19px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+nav .wrap{display:flex;gap:4px 24px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--rose);color:var(--h1);font-weight:600}
+main{padding-block:clamp(24px,4vw,48px) 72px}
+section{margin-bottom:48px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0}
+label,legend{color:var(--h1);font-weight:600}
+input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;min-height:46px;font-family:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:18px}
+.key{background:var(--soft);padding:20px;border-radius:8px;margin-top:22px}
+.q{padding:26px 0;border-top:1px solid var(--line)}
+.q legend{float:left;width:100%;font-size:18px;line-height:1.35;margin-bottom:12px}
+.q legend+*{clear:both}
+.hint{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opts label{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:400;color:var(--ink);line-height:1.35}
+.opts label:hover{border-color:var(--h2)}
+.opts input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--violet)}
+.opts label:has(:checked){background:var(--violet);border-color:var(--violet);color:#fff}
+.opts label:has(:checked) input{accent-color:#fff}
+.miss{outline:3px solid var(--rose);outline-offset:8px;border-radius:4px}
+#role{margin-bottom:36px}#role .opts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+button,.btn{font:600 16px/1.2 Inter,"Helvetica Neue",Lato,Arial,sans-serif;min-height:46px;padding:10px 18px;border-radius:6px;border:1px solid var(--violet);background:var(--violet);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--h2);border-color:var(--h2)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+#bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px;z-index:2}
+#bar .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#bar span{font-size:15px}#go{white-space:nowrap}
+meter,progress{display:none}
+.track{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--violet)}
+.res{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}
+.mx{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px}
+.mx .y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-weight:600;color:var(--h1);font-size:14px}
+.mx .x{grid-column:2;text-align:center;font-weight:600;color:var(--h1);font-size:14px}
+.plot{position:relative;display:grid;grid-template:52.8% 47.2%/47.2% 52.8%;aspect-ratio:1.1;min-height:320px;width:100%}
+.plot div{border:2px solid var(--bg);background:var(--soft);padding:12px;font-size:14px;line-height:1.35}
+.plot div.on{background:var(--navy);color:#fff;font-weight:600}
+:root[data-theme=dark] .plot div.on{background:var(--violet)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .plot div.on{background:var(--violet)}}
+.plot b{position:absolute;transform:translate(-50%,50%);background:var(--rose);color:#1A2B5C;border:2px solid #fff;border-radius:20px;min-width:24px;height:26px;padding:0 7px;font-size:13px;line-height:22px;text-align:center;white-space:nowrap}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:0 0 18px}
+.score strong{color:var(--h1)}.score .big{font-size:32px;line-height:1;font-weight:700;color:var(--h1)}
+.score small{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.score .track{grid-column:1/-1;position:relative;overflow:visible;height:10px}
+.score .track i{border-radius:4px}
+.score .track::after{content:"";position:absolute;left:47.2%;top:-4px;height:18px;width:2px;background:var(--rose)}
+.stop{background:var(--alert);padding:20px;border-radius:8px;margin-bottom:28px}
+.stop ul,.note ul{margin:0;padding-left:20px}
+.stop li,.note li{margin-bottom:6px;max-width:75ch}
+.note{margin-top:28px}
+.code{display:block;font:700 clamp(18px,4vw,26px)/1.3 ui-monospace,Menlo,Consolas,monospace;color:var(--h1);margin:8px 0;user-select:all}
+.gap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 84px;gap:6px 18px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.gap.head{font-weight:600;color:var(--h1);border:0}
+.gap .d{font-weight:700;color:var(--h1)}
+.gap.big .d span{background:var(--rose);color:#1A2B5C;border-radius:14px;padding:3px 10px}
+.gap em{display:none;font-style:normal;font-weight:600;color:var(--h1)}
+#st,#cst{min-height:1.5em;margin:10px 0 0}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 24px;margin:0}dt{font-weight:600;color:var(--h1)}dd{margin:0;overflow-wrap:anywhere}
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}.guide section{margin:0}.guide li{margin-bottom:8px}.guide ol,.guide ul{padding-left:20px;margin:0}
+@media(max-width:820px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.res,.guide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.two,.opts,#role .opts,dl{grid-template-columns:minmax(0,1fr)}.opts label{min-height:48px}.gap{grid-template-columns:minmax(0,1fr)}.gap.head{display:none}.gap em{display:inline}#bar .track{display:none}dd{margin-bottom:8px}}
+@media print{:root,:root[data-theme]{color-scheme:light}nav,#bar,.noprint{display:none!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}header{padding-block:16px}main{padding-block:20px}section{margin-bottom:24px}.q,.stop,.mx,.gap{break-inside:avoid}body{font-size:12px}.plot{min-height:0}.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="brand">NexaRH</p>
+<h1>AI Architecture Readiness</h1>
+<p>Quinze questions pour savoir quelle architecture IA convient à vos RH aujourd'hui. Choisissez l'énoncé le plus proche de votre réalité actuelle, pas de votre cible.</p>
+</div></header>
+<nav aria-label="Vues"><div class="wrap">
+<a href="#questionnaire">Questionnaire</a><a href="#resultat">Résultat</a><a href="#comparaison">Comparer RH et TI</a><a href="#animation">Guide d'animation</a>
+</div></nav>
+<main class="wrap">
+
+<div id="v-questionnaire">
+<form id="f" novalidate>
+<fieldset id="role" tabindex="-1"><legend>Vous répondez au nom de quelle fonction ?</legend><div class="opts" id="roles"></div></fieldset>
+<section>
+<h2>Cadrage</h2>
+<p>Non noté. Vos réponses restent dans ce navigateur et ne sont envoyées nulle part.</p>
+<div class="two">
+<label for="t-emp">1. Combien d'employés ?<input type="text" id="t-emp" autocomplete="off"></label>
+<label for="t-pays">Dans combien de pays ou provinces ?<input type="text" id="t-pays" autocomplete="off"></label>
+<label for="t-sirh">2. Quel est votre SIRH principal ?<input type="text" id="t-sirh" autocomplete="off"></label>
+<label for="t-fin">Quand son contrat arrive-t-il à échéance ?<input type="text" id="t-fin" autocomplete="off"></label>
+</div>
+<div class="key">
+<h3>La question la plus importante</h3>
+<label for="t-prob">3. Quel problème RH précis voulez-vous régler avec l'IA ?<textarea id="t-prob" rows="2"></textarea></label>
+<label for="t-mes" style="display:block;margin-top:16px">Comment le mesurez-vous aujourd'hui ?<textarea id="t-mes" rows="2"></textarea></label>
+</div>
+</section>
+<div id="qs"></div>
+</form>
+</div>
+
+<div id="v-resultat" hidden></div>
+
+<div id="v-comparaison" hidden>
+<section>
+<h2>Comparer RH et TI</h2>
+<p>Collez ou saisissez les codes de réponse, un par ligne. Si plusieurs personnes d'une même fonction répondent, la page calcule leur moyenne.</p>
+<div class="noprint">
+<label for="codes">Codes de réponse<textarea id="codes" rows="4" spellcheck="false" autocapitalize="characters"></textarea></label>
+<div class="row"><button type="button" id="ex" class="alt">Charger un exemple fictif</button><button type="button" id="cl" class="alt">Vider la liste</button></div>
+</div>
+<p id="cst" role="status"></p>
+</section>
+<div id="cmp"></div>
+</div>
+
+<div id="v-animation" hidden>
+<div class="guide">
+<section><h2>Déroulement</h2><ol>
+<li>Faites répondre la RH et la TI séparément, sans échange préalable.</li>
+<li>Chaque personne note le code affiché avec son résultat.</li>
+<li>Entrez les codes dans la vue Comparer RH et TI.</li>
+<li>Discutez d'abord des plus grands écarts, ensuite du score.</li>
+<li>Revenez à la question 3 avant de conclure : sans problème mesurable, l'architecture importe peu.</li>
+</ol></section>
+<section><h2>Lecture du score</h2><p>Chaque axe est noté sur 18. De 0 à 8, il est faible ; de 9 à 18, il est élevé.</p><p>Les signaux d'arrêt priment sur l'architecture recommandée, quel que soit le score.</p><p>Deux alertes complètent la grille : un axe à 8 ou 9 est proche du seuil, et un écart d'au moins 4 points entre les équipes et la technologie rend le total de maturité trompeur.</p></section>
+<section><h2>Limites à connaître</h2><ul>
+<li>Les seuils sont des hypothèses de travail, à tester sur 5 à 10 clients dont la situation est déjà connue.</li>
+<li>L'autoévaluation surestime souvent la maturité. L'écart entre la RH et la TI est souvent plus instructif que le score.</li>
+<li>Le résultat ouvre une discussion. Il ne remplace pas une analyse des processus, des contrats et des données.</li>
+</ul></section>
+<section><h2>Repères théoriques</h2><ul>
+<li>Complexité : W. Ross Ashby, <cite>An Introduction to Cybernetics</cite> (1956). Un système de contrôle doit avoir autant de variété que ce qu'il régule.</li>
+<li>Structure : Jay Galbraith, <cite>Designing Complex Organizations</cite> (1973). Plus l'incertitude est grande, plus l'organisation doit traiter d'information.</li>
+<li>Maturité : Cohen et Levinthal, « Absorptive Capacity », <cite>Administrative Science Quarterly</cite> (1990). La capacité à exploiter une nouveauté dépend des connaissances déjà acquises.</li>
+<li>Autoévaluation : Kruger et Dunning, « Unskilled and Unaware of It », <cite>Journal of Personality and Social Psychology</cite> (1999).</li>
+</ul></section>
+</div>
+</div>
+</main>
+<div id="bar" class="noprint"><div class="wrap"><span id="n"></span><div class="track"><i id="p"></i></div><button type="button" id="go">Voir le résultat</button></div><div class="wrap"><span id="st" role="status" hidden></span></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fr=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const ROLES=[['RH','Ressources humaines'],['TI','Technologies de l\'information'],['AU','Autre fonction']];
+const RN={RH:'RH',TI:'TI',AU:'Autre'};
+const PARTS=[
+ {ax:'Axe 1 : Complexité',t:'Règles RH'},
+ {t:'Structure organisationnelle'},
+ {ax:'Axe 2 : Maturité',t:'Équipes'},
+ {t:'Technologie et gouvernance'}];
+/* Questions 4 à 15 : [énoncé, libellé court, options 0 à 3, précision facultative] */
+const Q=[
+['Combien de régimes de conditions de travail distincts (conventions, statuts, politiques) ?','Régimes de conditions de travail',['1','2 à 3','4 à 9','10 et plus']],
+['Quelle part des paies exige une intervention manuelle ?','Interventions manuelles sur la paie',['Presque aucune','Quelques cas','Régulière','Importante à chaque cycle']],
+['Où se trouvent les règles d\'exception ?','Emplacement des règles d\'exception',['Dans le système','Documentées à part','En partie documentées','Dans la tête de quelques personnes']],
+['Combien d\'entités juridiques ou d\'unités ont leurs propres processus RH ?','Entités avec leurs propres processus',['1','2 à 3','4 à 9','10 et plus']],
+['Combien de systèmes contiennent des données d\'employés ?','Systèmes avec données d\'employés',['1 à 2','3 à 5','6 à 10','Plus de 10, ou inconnu']],
+['Combien d\'approbations pour une embauche courante ?','Approbations pour une embauche',['1','2','3 à 4','5 et plus, ou variable']],
+['Qui est responsable du SIRH et de son évolution ?','Responsable du SIRH',['Personne','La TI seule','Une personne RH, à temps partiel','Un responsable RH dédié, en duo avec la TI']],
+['Comment l\'équipe RH utilise-t-elle l\'IA ?','Usage de l\'IA par l\'équipe RH',['Pas du tout, ou à l\'insu de l\'organisation','Essais individuels','Usages encadrés','Cas d\'usage mesurés et partagés']],
+['Que deviennent vos projets pilotes ?','Suite des projets pilotes',['Aucun pilote','Sans suite claire','Certains sont déployés','Critères d\'arrêt ou de déploiement fixés d\'avance']],
+['Quelle est la fiabilité de vos données d\'emplois, de postes et de structure ?','Fiabilité des données',['Inconnue','Corrections fréquentes','Assez fiable','Auditée, avec un propriétaire']],
+['Comment vos systèmes RH échangent-ils leurs données ?','Échanges entre systèmes',['Ressaisie manuelle','Fichiers','Quelques API','API documentées et surveillées'],'API : connexion automatique entre deux logiciels.'],
+['Savez-vous qui, humain ou agent, peut lire et modifier quoi ?','Droits de lecture et de modification',['Non','En partie','Oui, pour les humains','Oui, avec journal et révision périodique'],'Agent : IA capable d\'exécuter des actions dans vos systèmes.']];
+const SEUIL=9; /* un axe est élevé à partir de 9 sur 18 */
+const ARCH={ff:'Suite intégrée et assistant sans connexion',fe:'Suite et agents connectés en lecture',ef:'Nettoyer règles et données avant tout agent',ee:'Headless gouverné, sur mesure ciblé'};
+/* i : index dans Q (question = i + 4) */
+const STOPS=[
+{i:2,t:v=>v===3,m:'Aucun agent sur ces règles tant qu\'elles ne sont pas écrites.'},
+{i:9,t:v=>v<=1,m:'Aucun agent qui s\'appuie sur ces données pour agir.'},
+{i:11,t:v=>v<=1,m:'Aucun accès en écriture.'}];
+const TXT=['t-emp','t-pays','t-sirh','t-fin','t-prob','t-mes'];
+const KEY='nexarh-readiness-v1';
+const blank=()=>({role:'',a:Array(12).fill(null),t:{}});
+let S={...blank(),codes:''};
+
+const sum=(a,i,j)=>a.slice(i,j).reduce((x,y)=>x+y,0);
+const score=a=>({p:[sum(a,0,3),sum(a,3,6),sum(a,6,9),sum(a,9,12)],c:sum(a,0,6),m:sum(a,6,12)});
+const quad=s=>(s.c>=SEUIL?'e':'f')+(s.m>=SEUIL?'e':'f');
+const done=()=>S.a.filter(v=>v!==null).length;
+const chk=a=>String(a.reduce((x,v,i)=>x+v*(i+1),0)%97).padStart(2,'0');
+const code=(r,a)=>[r,a.slice(0,3).join(''),a.slice(3,6).join(''),a.slice(6,9).join(''),a.slice(9).join(''),chk(a)].join('-');
+function parse(txt){
+ const ok=[],bad=[];
+ for(const l of txt.split(/[\n;,]+/).map(x=>x.trim()).filter(Boolean)){
+  const m=l.toUpperCase().replace(/[^A-Z0-9]/g,'').match(/^(RH|TI|AU)([0-3]{12})(\d\d)$/);
+  const a=m&&[...m[2]].map(Number);
+  m&&chk(a)===m[3]?ok.push({r:m[1],a}):bad.push(l);
+ }
+ return{ok,bad};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(()=>S)}
+function clean(d){
+ const o={...blank(),codes:''};if(!d||typeof d!=='object')return o;
+ if(RN[d.role])o.role=d.role;
+ if(Array.isArray(d.a))o.a=o.a.map((_,i)=>[0,1,2,3].includes(d.a[i])?d.a[i]:null);
+ for(const k of TXT)if(typeof d.t?.[k]==='string')o.t[k]=d.t[k];
+ if(typeof d.codes==='string')o.codes=d.codes;
+ return o;
+}
+
+$('roles').innerHTML=ROLES.map(([k,l])=>`<label><input type="radio" name="role" id="r-${k}" value="${k}">${esc(l)}</label>`).join('');
+$('qs').innerHTML=PARTS.map((p,k)=>`<section>${p.ax?`<h2>${p.ax}</h2>`:''}<h3>${p.t}</h3>`+Q.slice(k*3,k*3+3).map((q,j)=>{
+ const i=k*3+j;
+ return`<fieldset class="q" id="q${i+4}" tabindex="-1"><legend>${i+4}. ${esc(q[0])}</legend>${q[3]?`<p class="hint">${esc(q[3])}</p>`:''}<div class="opts">${q[2].map((o,v)=>`<label><input type="radio" name="q${i+4}" id="q${i+4}-${v}" value="${v}">${esc(o)}</label>`).join('')}</div></fieldset>`}).join('')+'</section>').join('');
+
+function fill(){
+ for(const e of document.querySelectorAll('#f input[type=radio]'))e.checked=e.name==='role'?S.role===e.value:S.a[e.name.slice(1)-4]===+e.value;
+ for(const k of TXT)$(k).value=S.t[k]||'';
+ $('codes').value=S.codes;
+ for(const e of document.querySelectorAll('.miss'))e.classList.remove('miss');
+ say('');prog();
+}
+function prog(){const n=done();$('n').textContent=`${n} sur 12 questions notées`;$('p').style.width=n/12*100+'%'}
+function say(m){$('st').textContent=m;$('st').hidden=!m}
+
+function matrix(pts,on){
+ const cell=k=>`<div class="${on.includes(k)?'on':''}" style="${k[0]==='f'?'display:flex;align-items:end':''}">${ARCH[k]}</div>`;
+ /* deux points confondus : on les écarte pour garder les deux lisibles */
+ const seen=[];
+ const dots=pts.map(p=>{let x=p.m/18*100,y=p.c/18*100;x=Math.min(94,Math.max(6,x));y=Math.min(95,Math.max(5,y));
+  while(seen.some(s=>Math.abs(s[0]-x)<11&&Math.abs(s[1]-y)<8))x+=x>80?-12:12;
+  seen.push([x,y]);return`<b style="left:${x}%;bottom:${y}%">${esc(p.l)}</b>`}).join('');
+ return`<div class="mx"><span class="y">Complexité</span><div class="plot" role="img" aria-label="${esc(pts.map(p=>`${p.l} : complexité ${fr(p.c)} sur 18, maturité ${fr(p.m)} sur 18`).join('. '))}">${['ef','ee','ff','fe'].map(cell).join('')}${dots}</div><span class="x">Maturité</span></div>`;
+}
+const lvl=v=>v>=SEUIL?'élevée':'faible';
+const axis=(n,v,s)=>`<div class="score"><strong>${n} ${lvl(v)}</strong><span class="big">${fr(v)}<span style="font-size:16px"> / 18</span></span><div class="track"><i style="width:${v/18*100}%"></i></div><small>${s}</small></div>`;
+function nuances(s){
+ const o=[];
+ for(const[n,v]of[['complexité',s.c],['maturité',s.m]])if(v===8||v===9)o.push(`La ${n} est à ${v} sur 18, à la limite du seuil. Un seul point de différence peut changer la recommandation.`);
+ const d=s.p[2]-s.p[3];
+ if(Math.abs(d)>=4)o.push(`Maturité déséquilibrée : équipes ${s.p[2]} sur 9, technologie et gouvernance ${s.p[3]} sur 9. Traitez ${d>0?'la technologie et la gouvernance':'les équipes'} avant de vous fier au total.`);
+ if(!(S.t['t-prob']||'').trim())o.push('Question 3 sans réponse : nommez le problème à régler avant de choisir une architecture.');
+ else if(!(S.t['t-mes']||'').trim())o.push('Le problème de la question 3 n\'a pas de mesure. Sans elle, vous ne pourrez pas juger le résultat.');
+ return o;
+}
+const cadre=()=>[['Employés',S.t['t-emp']],['Pays ou provinces',S.t['t-pays']],['SIRH principal',S.t['t-sirh']],['Échéance du contrat',S.t['t-fin']],['Problème RH à régler',S.t['t-prob']],['Mesure actuelle',S.t['t-mes']]].map(([k,v])=>[k,(v||'').trim()||'Non précisé']);
+
+function result(){
+ const el=$('v-resultat');
+ if(done()<12||!S.role){el.innerHTML=`<section><h2>Le résultat s'affichera ici</h2><p>Indiquez votre fonction et répondez aux 12 questions notées pour l'obtenir. Il en manque ${12-done()}.</p><button type="button" data-do="back">Continuer le questionnaire</button></section>`;return}
+ const s=score(S.a),k=quad(s),st=STOPS.filter(x=>x.t(S.a[x.i])),nu=nuances(s);
+ el.innerHTML=`<section><h2>${ARCH[k]}</h2><p>Architecture recommandée pour une complexité ${lvl(s.c)} et une maturité ${lvl(s.m)}. Réponses de la fonction : ${esc(ROLES.find(r=>r[0]===S.role)[1])}.</p></section>
+ ${st.length?`<div class="stop"><h3>${st.length>1?st.length+' signaux d\'arrêt priment':'Un signal d\'arrêt prime'} sur cette recommandation</h3><ul>${st.map(x=>`<li><strong>Question ${x.i+4}, « ${esc(Q[x.i][2][S.a[x.i]])} » :</strong> ${x.m}</li>`).join('')}</ul></div>`:''}
+ <section class="res">${matrix([{l:'Vous',...s}],[k])}<div>${axis('Complexité',s.c,`Règles RH ${s.p[0]} sur 9, structure ${s.p[1]} sur 9`)}${axis('Maturité',s.m,`Équipes ${s.p[2]} sur 9, technologie et gouvernance ${s.p[3]} sur 9`)}
+ ${st.length?'':'<p>Aucun signal d\'arrêt.</p>'}${nu.length?`<div class="note"><h3>À discuter</h3><ul>${nu.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}</div></section>
+ <section class="key"><h3>Votre code de réponse</h3><p>Donnez-le à la personne qui anime l'atelier. Il contient votre fonction et vos 12 réponses notées, pas vos réponses de cadrage.</p><span class="code">${code(S.role,S.a)}</span>
+ <div class="row noprint"><button type="button" data-do="add">Ajouter à la comparaison</button><button type="button" class="alt" data-do="copy">Copier le résumé</button>${self===top?'<button type="button" class="alt" data-do="print">Imprimer ou enregistrer en PDF</button>':''}<button type="button" class="alt" data-do="new">Nouveau répondant</button></div>
+ <div id="cf" class="row noprint" hidden><span>Effacer les réponses affichées ? Les codes déjà ajoutés à la comparaison restent.</span><button type="button" data-do="yes">Effacer et recommencer</button><button type="button" class="alt" data-do="no">Annuler</button></div>
+ <p id="rst" role="status" style="margin:12px 0 0"></p></section>
+ <section><h3>Cadrage</h3><dl>${cadre().map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`;
+}
+function summary(){
+ const s=score(S.a),st=STOPS.filter(x=>x.t(S.a[x.i])),nu=nuances(s);
+ return['AI Architecture Readiness, NexaRH','Fonction : '+ROLES.find(r=>r[0]===S.role)[1],'',`Architecture recommandée : ${ARCH[quad(s)]}`,`Complexité : ${s.c} sur 18 (${lvl(s.c)})`,`Maturité : ${s.m} sur 18 (${lvl(s.m)})`,'',
+ 'Signaux d\'arrêt :',...(st.length?st.map(x=>`- Question ${x.i+4} : ${x.m}`):['- Aucun']),...(nu.length?['','À discuter :',...nu.map(x=>'- '+x)]:[]),'',
+ 'Cadrage :',...cadre().map(([a,b])=>`- ${a} : ${b}`),'','Réponses notées :',...Q.map((q,i)=>`${i+4}. ${q[1]} : ${q[2][S.a[i]]}`),'','Code : '+code(S.role,S.a)].join('\n');
+}
+
+function compare(){
+ const{ok,bad}=parse(S.codes),el=$('cmp');
+ $('cst').textContent=(ok.length?`${ok.length} code${ok.length>1?'s lus':' lu'}.`:'')+(bad.length?` À vérifier, non pris en compte : ${bad.join(' ; ')}`:'');
+ if(!ok.length){el.innerHTML='<p>La comparaison apparaîtra dès le premier code valide.</p>';return}
+ const G=ROLES.map(r=>r[0]).map(r=>{const l=ok.filter(x=>x.r===r);return l.length&&{r,l,a:Q.map((_,i)=>sum(l.map(x=>x.a[i]),0)/l.length)}}).filter(Boolean);
+ /* arrondi : évite qu'une moyenne de 9 exact passe sous le seuil */
+ for(const g of G){g.s=score(g.a);g.s.c=Math.round(g.s.c*1e6)/1e6;g.s.m=Math.round(g.s.m*1e6)/1e6}
+ const rh=G.find(g=>g.r==='RH'),ti=G.find(g=>g.r==='TI');
+ const st=STOPS.map(x=>({x,l:ok.filter(o=>x.t(o.a[x.i])).length})).filter(o=>o.l);
+ let gaps='',lead='Ajoutez au moins un code RH et un code TI pour voir les écarts.';
+ if(rh&&ti){
+  const d=Q.map((q,i)=>({i,d:Math.abs(rh.a[i]-ti.a[i])})).sort((x,y)=>y.d-x.d||x.i-y.i);
+  const say=(g,i)=>g.l.length===1?esc(Q[i][2][g.a[i]]):`Moyenne ${fr(g.a[i])} sur 3`;
+  const top=d.filter(x=>x.d>=1.5).length;
+  lead=quad(rh.s)===quad(ti.s)?'La RH et la TI arrivent à la même architecture.':'La RH et la TI n\'arrivent pas à la même architecture.';
+  lead+=top?` ${top>1?top+' questions les séparent':'Une question les sépare'} nettement.`:' Aucune question ne les sépare nettement.';
+  gaps=`<section><h2>Écarts par question</h2><p>Du plus grand au plus petit. Demandez à chaque fonction un exemple concret avant de trancher.</p><div class="gap head"><span>Question</span><span>RH</span><span>TI</span><span>Écart</span></div>${d.map(({i,d})=>`<div class="gap ${d>=1.5?'big':''}"><strong>${i+4}. ${esc(Q[i][1])}</strong><span><em>RH : </em>${say(rh,i)}</span><span><em>TI : </em>${say(ti,i)}</span><span class="d"><em>Écart : </em><span>${fr(d)}</span></span></div>`).join('')}</section>`;
+ }
+ el.innerHTML=`<section class="res">${matrix(G.map(g=>({l:RN[g.r],...g.s})),G.map(g=>quad(g.s)))}<div><h3>${lead}</h3>${G.map(g=>`<div class="note"><strong>${ROLES.find(r=>r[0]===g.r)[1]}, ${g.l.length} répondant${g.l.length>1?'s':''}</strong><p>Complexité ${fr(g.s.c)} sur 18, maturité ${fr(g.s.m)} sur 18.<br>${ARCH[quad(g.s)]}</p></div>`).join('')}</div></section>
+ ${st.length?`<div class="stop"><h3>Signaux d'arrêt levés par au moins une personne</h3><ul>${st.map(o=>`<li><strong>Question ${o.x.i+4}, ${o.l} répondant${o.l>1?'s':''} sur ${ok.length} :</strong> ${o.x.m}</li>`).join('')}</ul></div>`:''}${gaps}`;
+}
+
+const VIEWS=['questionnaire','resultat','comparaison','animation'];
+function show(scroll){
+ const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'questionnaire';
+ for(const x of VIEWS)$('v-'+x).hidden=x!==v;
+ for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ $('bar').hidden=v!=='questionnaire';
+ if(v==='resultat')result();if(v==='comparaison')compare();
+ if(scroll===true)scrollTo(0,0);
+}
+const goTo=v=>{if(location.hash==='#'+v)show(true);else location.hash=v};
+
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('input',e=>{
+ const t=e.target;
+ if(t.name==='role')S.role=t.value;else if(t.type==='radio')S.a[t.name.slice(1)-4]=+t.value;else S.t[t.id]=t.value;
+ t.closest('.miss')?.classList.remove('miss');say('');prog();save();
+});
+$('go').onclick=()=>{
+ const m=[...(S.role?[]:['role']),...S.a.flatMap((v,i)=>v===null?['q'+(i+4)]:[])];
+ for(const e of document.querySelectorAll('.miss'))e.classList.remove('miss');
+ if(!m.length)return goTo('resultat');
+ for(const i of m)$(i).classList.add('miss');
+ $(m[0]).focus({preventScroll:true});$(m[0]).scrollIntoView({block:'center'});
+ say(m[0]==='role'?'Indiquez votre fonction en haut du questionnaire.':`Il manque une réponse à ${m.length>1?m.length+' questions, encadrées en rose':'la question '+m[0].slice(1)}.`);
+};
+$('v-resultat').addEventListener('click',async e=>{
+ const d=e.target.dataset?.do;if(!d)return;
+ if(d==='back')goTo('questionnaire');
+ if(d==='print')print();
+ if(d==='new')$('cf').hidden=false;
+ if(d==='no')$('cf').hidden=true;
+ if(d==='yes'){S={...blank(),codes:S.codes};save();fill();goTo('questionnaire')}
+ if(d==='add'){S.codes=(S.codes.trim()+'\n'+code(S.role,S.a)).trim();$('codes').value=S.codes;save();e.target.disabled=true;$('rst').textContent='Réponse ajoutée à la comparaison.'}
+ if(d==='copy'){try{await navigator.clipboard.writeText(summary());$('rst').textContent='Résumé copié.'}catch{$('rst').textContent='La copie est bloquée par le navigateur. Sélectionnez le texte de la page.'}}
+});
+$('codes').addEventListener('input',e=>{S.codes=e.target.value;save();compare()});
+let undo=null;
+const setCodes=v=>{undo=S.codes===''?null:S.codes;S.codes=v;$('codes').value=v;save();compare();$('cl').textContent=v===''&&undo?'Rétablir la liste':'Vider la liste'};
+$('ex').onclick=()=>{
+ const ex=[code('RH',[2,1,1,1,1,2,2,2,2,2,1,2]),code('TI',[2,2,3,1,3,2,1,0,1,1,1,1])].join('\n');
+ setCodes((S.codes.trim()+'\n'+ex).trim());
+};
+$('cl').onclick=()=>{S.codes===''&&undo?setCodes(undo):setCodes('')};
+addEventListener('hashchange',()=>show(true));
+
+const start=d=>{
+ let l=null;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}
+ S=clean(d&&d.a?d:l);fill();show();
+};
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
